@@ -1,10 +1,10 @@
 import socket
 
-# Configurações
-IP = "0.0.0.0"  # Escutar em todas as interfaces de rede
-PORTA = 80      # Porta que queremos fingir que é um site
 
-# Criar o "Ouvido" (Socket)
+IP = "0.0.0.0"  # Escutar em todas as interfaces de rede
+PORTA = 80
+
+# Criar o Socket
 # socket.AF_INET = Usar IPv4
 # socket.SOCK_STREAM = Usar protocolo TCP
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -22,4 +22,5 @@ while True:
     client.send(b"HTTP/1.1 200 OK\n\nBem-vindo ao Servidor Seguro. Acesso Negado.")
 
     # Fechar a ligação
+
     client.close()
